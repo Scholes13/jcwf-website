@@ -1,0 +1,27 @@
+{
+  "name": "jcwf-website",
+  "version": "1.0.0",
+  "description": "Jogja Cultural Wellness Festival 2025 Website",
+  "scripts": {
+    "install": "cd frontend && npm install",
+    "build": "cd frontend && npm run build",
+    "dev": "cd frontend && npm run dev",
+    "preview": "cd frontend && npm run preview"
+  },
+  "engines": {
+    "node": "18.x"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Scholes13/jcwf-website.git"
+  },
+  "keywords": [
+    "jcwf",
+    "jogja",
+    "cultural",
+    "wellness",
+    "festival"
+  ],
+  "author": "JCWF Team",
+  "license": "MIT"
+}
