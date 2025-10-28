@@ -1,0 +1,225 @@
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 91, 47, 0.95);
+  backdrop-filter: blur(0.625rem);
+  z-index: 9999;
+  box-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.3);
+  transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+/* Transparent header untuk Home page - NO BACKGROUND AT ALL */
+.header-transparent {
+  background: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: none !important;
+  position: absolute !important;
+  z-index: 9999 !important;
+}
+
+/* Pastikan container di dalam transparent header juga tidak ada background */
+.header-transparent .header-container {
+  background: none !important;
+  background-color: transparent !important;
+}
+
+/* Optional: Add shadow on scroll (bisa ditambahkan nanti dengan JS) */
+.header-transparent.scrolled {
+  background: rgba(0, 91, 47, 0.95);
+  box-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(0.625rem);
+}
+
+.header-container {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+}
+
+.header-logo a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: white;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.0625rem;
+}
+
+.header-logo.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.header-logo span {
+  display: none; /* Hide JCWF text, show logo only */
+}
+
+.header-logo img {
+  height: 2.5rem;
+  width: auto;
+  filter: drop-shadow(0 0.125rem 0.25rem rgba(0, 0, 0, 0.3));
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 0.3125rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.3125rem;
+  z-index: 1001;
+}
+
+.hamburger span {
+  width: 1.5625rem;
+  height: 0.1875rem;
+  background: white;
+  transition: all 0.3s ease;
+  border-radius: 0.125rem;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(0.5rem, 0.5rem);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(0.4375rem, -0.4375rem);
+}
+
+/* Navigation */
+.header-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.header-nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.875rem; /* Smaller font size */
+  letter-spacing: 0.03125rem;
+  text-transform: uppercase;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.header-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0.125rem;
+  background: white;
+  transition: width 0.3s ease;
+}
+
+.header-nav a:hover::after,
+.header-nav a.active::after {
+  width: 100%;
+}
+
+.header-nav a.active {
+  font-weight: 700;
+}
+
+/* Book Now Button */
+.book-now-btn {
+  background: #F9C74F !important;
+  color: #005B2F !important;
+  padding: 0.625rem 1.5rem !important;
+  border-radius: 0.5rem !important;
+  font-weight: 700 !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
+}
+
+.book-now-btn::after {
+  display: none !important;
+}
+
+.book-now-btn:hover {
+  background: #FFD166 !important;
+  transform: translateY(-0.125rem);
+  box-shadow: 0 0.375rem 0.75rem rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .header-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    max-width: 18.75rem;
+    height: 100vh;
+    background: rgba(0, 91, 47, 0.98);
+    backdrop-filter: blur(0.625rem);
+    padding: 5rem 2rem 2rem;
+    transition: right 0.3s ease;
+    box-shadow: -0.3125rem 0 0.9375rem rgba(0, 0, 0, 0.3);
+  }
+
+  .header-nav.active {
+    right: 0;
+  }
+
+  .header-nav ul {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .header-nav a {
+    font-size: 1.1rem;
+    display: block;
+    padding: 0.75rem 0;
+  }
+
+  .header-logo a {
+    font-size: 1rem;
+  }
+
+  .header-logo img {
+    height: 2.1875rem;
+  }
+
+  .header-container {
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-logo span {
+    display: none;
+  }
+
+  .header-nav {
+    width: 80%;
+  }
+}

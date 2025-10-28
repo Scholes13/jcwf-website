@@ -1,0 +1,23 @@
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-top: 4.5rem; /* Height of header */
+  position: relative;
+  z-index: 2;
+}
+
+/* Home page: no margin top, carousel starts from top behind transparent header */
+.main-content.no-margin-top {
+  margin-top: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-top: 4rem;
+  }
+}
